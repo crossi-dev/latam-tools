@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.crossi-dev/latam-tools",
+  "title": "Velora LATAM Tools",
+  "description": "Argentina CUIT/CUIL validation and AFIP fiscal QR generation. Pure, no-auth MCP tools.",
+  "version": "1.0.0",
+  "websiteUrl": "https://somosvelora.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tools.somosvelora.com/api/mcp/public"
+    }
+  ]
+}
