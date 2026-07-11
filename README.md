@@ -1,3 +1,5 @@
+> This repo contains the public manifest/docs for a hosted service — the full implementation runs in production as part of Velora.
+
 # Velora LATAM Tools — MCP Server
 
 **Pure, no-auth tools for AI agents operating in Argentina.**
