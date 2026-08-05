@@ -2,6 +2,8 @@
 
 # Velora LATAM Tools — MCP Server
 
+> ⚠️ **The hosted endpoint is temporarily offline.** The service it fronts is paused, so `tools.somosvelora.com` returns 404 right now — the manifest and the tool contracts below are still accurate, but the URLs will not answer until it is back up. Nothing here is abandoned; the docs are kept honest on purpose.
+
 **Pure, no-auth tools for AI agents operating in Argentina.**
 
 Argentine tax ID validation, AFIP/ARCA fiscal QR generation, amount parsing, and IVA splitting — without any account, API key, or installation required.
