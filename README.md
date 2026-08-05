@@ -12,7 +12,7 @@ Argentine tax ID validation, AFIP/ARCA fiscal QR generation, amount parsing, and
 
 ## What this is
 
-A remote MCP server that exposes 4 pure tools for Argentine business operations. Any MCP-compatible AI agent can connect and call these tools directly over Streamable HTTP.
+A remote MCP server that exposes 9 pure tools for Argentine business operations. Any MCP-compatible AI agent can connect and call these tools directly over Streamable HTTP.
 
 **Server name:** `io.github.crossi-dev/latam-tools`  
 **Transport:** Streamable HTTP  
@@ -26,10 +26,15 @@ A remote MCP server that exposes 4 pure tools for Argentine business operations.
 
 | Tool | What it does |
 |------|-------------|
-| `validate_cuit` | Validates Argentine CUIT or CUIL. Returns whether valid, entity type (persona física/jurídica), check-digit verification. |
-| `build_afip_qr` | Generates an AFIP/ARCA fiscal QR code for electronic invoices (Res. Gral. 4291-E). Returns base64 PNG + raw URL. |
-| `parse_ar_amount` | Parses Argentine amount strings (e.g. `"$1.250,50"` or `"1250.50"`) to a canonical float. Handles both AR and US number formats. |
-| `split_iva` | Splits a gross amount into net + IVA breakdown for Argentine fiscal rates (10.5%, 21%, 27%, 0%). |
+| `validate_cuit` | Validates Argentine CUIT or CUIL. Returns parsed components, entity type (persona física/jurídica), and check-digit verification. |
+| `validate_cuil` | Validates an Argentine CUIL for natural persons. Same mod-11 algorithm as `validate_cuit`, flags company prefixes (30/33/34) with a warning. |
+| `build_afip_qr` | Builds the AFIP/ARCA fiscal QR URL for electronic invoices (RG 4291/2018). Returns the full URL string (`https://www.afip.gob.ar/fe/qr/?p=<base64>`) — no PNG, no image, just the URL to encode into a QR image yourself. |
+| `parse_ar_amount` | Parses Argentine amount strings (e.g. `"$1.250,50"`, `"5k"`) to a canonical float. Handles the Argentine `.`/`,` convention plus k/K suffixes. |
+| `split_iva` | Splits a gross amount into net + IVA breakdown for any of the 6 ARCA/WSFE alícuotas (0%, 2.5%, 5%, 10.5%, 21%, 27%). |
+| `format_ars` | Formats a number as an Argentine peso display string (e.g. `1500.5` → `"$ 1.500,50"`). |
+| `to_afip_date` | Converts an ISO date (or `"today"`) to `YYYYMMDD` WSFE format, ART-anchored. |
+| `describe_invoice_type` | Looks up the A/B/C invoice type from emisor + receptor `condicionIva`. |
+| `validate_cbu` | Validates an Argentine CBU/CVU (22-digit bank account code) via its two mod-10 check digits (BCRA Com. A 2622). |
 
 All tools are **stateless** and **deterministic** — no side effects, no external calls, no database.
 
@@ -68,8 +73,17 @@ Add via Settings → Features → MCP → New Server:
 **Validate a CUIT:**
 ```
 Tool: validate_cuit
-Input: { "cuit": "20-12345678-9" }
-Output: { "valid": true, "type": "persona_fisica", "formatted": "20-12345678-9" }
+Input: { "cuit": "20-12345678-6" }
+Output: {
+  "valid": true,
+  "normalized": "20123456786",
+  "formatted": "20-12345678-6",
+  "prefix": "20",
+  "body": "12345678",
+  "checkDigit": "6",
+  "personType": "fisica_masculina",
+  "personTypeDescription": "Persona física (masculino)."
+}
 ```
 
 **Generate fiscal QR:**
@@ -77,15 +91,22 @@ Output: { "valid": true, "type": "persona_fisica", "formatted": "20-12345678-9" 
 Tool: build_afip_qr
 Input: {
   "cuit": "20123456789",
-  "punto_de_venta": 1,
-  "tipo_comprobante": 11,
-  "nro_comprobante": 42,
-  "importe_total": 1210.00,
-  "tipo_moneda": "PES",
-  "ctz": 1
+  "ptoVta": 1,
+  "tipoCmp": 11,
+  "nroComp": 42,
+  "fecha": "2026-08-05",
+  "importe": 1210.00,
+  "moneda": "PES",
+  "ctz": 1,
+  "tipoDocRec": 99,
+  "nroDocRec": 0,
+  "tipoCodAut": "E",
+  "codAut": "12345678901234"
 }
-Output: { "qr_png_base64": "...", "url": "https://www.afip.gob.ar/fe/qr/?p=..." }
+Output: "https://www.afip.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNi0wOC0wNSIsImN1aXQiOjIwMTIzNDU2Nzg5LCJwdG9WdGEiOjEsInRpcG9DbXAiOjExLCJucm9Db21wIjo0MiwiaW1wb3J0ZSI6MTIxMCwibW9uZWRhIjoiUEVTIiwiY3R6IjoxLCJ0aXBvRG9jUmVjIjo5OSwibnJvRG9jUmVjIjowLCJ0aXBvQ29kQXV0IjoiRSIsImNvZEF1dCI6MTIzNDU2Nzg5MDEyMzR9"
 ```
+
+All 12 fields are mandatory per the AFIP spec — `ptoVta`, `tipoCmp`, `nroComp`, `fecha`, `importe`, `moneda`, `ctz`, `tipoDocRec`, `nroDocRec`, `tipoCodAut`, `codAut` (plus `cuit`). The tool only builds the URL — it does not contact AFIP, so a fabricated `codAut` will produce a valid-looking URL that fails verification when actually scanned.
 
 ---
 
