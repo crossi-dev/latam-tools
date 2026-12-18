@@ -8,7 +8,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://tools.somosvelora.com/api/mcp/public"
+      "url": "https://somosvelora.com/api/mcp/public"
     }
   ]
 }
