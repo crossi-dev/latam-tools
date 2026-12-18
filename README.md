@@ -2,7 +2,7 @@
 
 # Velora LATAM Tools — MCP Server
 
-> ⚠️ **The hosted endpoint is temporarily offline.** The service it fronts is paused, so `tools.somosvelora.com` returns 404 right now — the manifest and the tool contracts below are still accurate, but the URLs will not answer until it is back up. Nothing here is abandoned; the docs are kept honest on purpose.
+> **Status:** live. The endpoint below runs inside Velora's production deployment on Google Cloud Run and answers without authentication.
 
 **Pure, no-auth tools for AI agents operating in Argentina.**
 
@@ -16,7 +16,7 @@ A remote MCP server that exposes 9 pure tools for Argentine business operations.
 
 **Server name:** `io.github.crossi-dev/latam-tools`  
 **Transport:** Streamable HTTP  
-**Endpoint:** `https://tools.somosvelora.com/api/mcp/public`  
+**Endpoint:** `https://somosvelora.com/api/mcp/public`  
 **Auth required:** None  
 **Install required:** None
 
@@ -47,7 +47,7 @@ All tools are **stateless** and **deterministic** — no side effects, no extern
 {
   "mcpServers": {
     "latam-tools": {
-      "url": "https://tools.somosvelora.com/api/mcp/public"
+      "url": "https://somosvelora.com/api/mcp/public"
     }
   }
 }
@@ -56,13 +56,13 @@ All tools are **stateless** and **deterministic** — no side effects, no extern
 ### Cursor
 Add via Settings → Features → MCP → New Server:
 - Name: `latam-tools`
-- URL: `https://tools.somosvelora.com/api/mcp/public`
+- URL: `https://somosvelora.com/api/mcp/public`
 
 ### Any MCP client (JSON config)
 ```json
 {
   "type": "streamable-http",
-  "url": "https://tools.somosvelora.com/api/mcp/public"
+  "url": "https://somosvelora.com/api/mcp/public"
 }
 ```
 
@@ -118,7 +118,7 @@ This server is listed in the [official MCP Registry](https://registry.modelconte
 {
   "name": "io.github.crossi-dev/latam-tools",
   "title": "Velora LATAM Tools",
-  "endpoint": "https://tools.somosvelora.com/api/mcp/public",
+  "endpoint": "https://somosvelora.com/api/mcp/public",
   "transport": "streamable-http"
 }
 ```
