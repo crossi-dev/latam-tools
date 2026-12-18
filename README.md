@@ -30,7 +30,7 @@ A remote MCP server that exposes 9 pure tools for Argentine business operations.
 | `validate_cuil` | Validates an Argentine CUIL for natural persons. Same mod-11 algorithm as `validate_cuit`, flags company prefixes (30/33/34) with a warning. |
 | `build_afip_qr` | Builds the AFIP/ARCA fiscal QR URL for electronic invoices (RG 4291/2018). Returns the full URL string (`https://www.afip.gob.ar/fe/qr/?p=<base64>`) — no PNG, no image, just the URL to encode into a QR image yourself. |
 | `parse_ar_amount` | Parses Argentine amount strings (e.g. `"$1.250,50"`, `"5k"`) to a canonical float. Handles the Argentine `.`/`,` convention plus k/K suffixes. |
-| `split_iva` | Splits a gross amount into net + IVA breakdown for any of the 6 ARCA/WSFE alícuotas (0%, 2.5%, 5%, 10.5%, 21%, 27%). |
+| `split_iva` | Splits a gross amount into net + IVA breakdown for any of the 6 ARCA/WSFE alícuotas (tax rates) (0%, 2.5%, 5%, 10.5%, 21%, 27%). |
 | `format_ars` | Formats a number as an Argentine peso display string (e.g. `1500.5` → `"$ 1.500,50"`). |
 | `to_afip_date` | Converts an ISO date (or `"today"`) to `YYYYMMDD` WSFE format, ART-anchored. |
 | `describe_invoice_type` | Looks up the A/B/C invoice type from emisor + receptor `condicionIva`. |
@@ -82,9 +82,11 @@ Output: {
   "body": "12345678",
   "checkDigit": "6",
   "personType": "fisica_masculina",
-  "personTypeDescription": "Persona física (masculino)."  // "Natural person (male)."
+  "personTypeDescription": "Persona física (masculino)."
 }
 ```
+
+`"Persona física (masculino)."` means "Natural person (male)."
 
 **Generate fiscal QR:**
 ```
