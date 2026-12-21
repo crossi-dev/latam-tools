@@ -1,8 +1,8 @@
-> This repo contains the public manifest/docs for a hosted service — the full implementation runs in production as part of Velora.
+> This repo contains the public manifest/docs for a hosted service — the full implementation is deployed as part of Velora, a portfolio project.
 
 # Velora LATAM Tools — MCP Server
 
-> **Status:** live. The endpoint below runs inside Velora's production deployment on Google Cloud Run and answers without authentication.
+> **Status:** live. The endpoint below runs inside Velora's hosted deployment on Google Cloud Run and answers without authentication.
 
 **Pure, no-auth tools for AI agents operating in Argentina.**
 
@@ -114,14 +114,18 @@ All 12 fields are mandatory per the AFIP spec — `ptoVta`, `tipoCmp`, `nroComp`
 
 ## Official registry
 
-This server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.crossi-dev/latam-tools`.
+This server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `io.github.crossi-dev/latam-tools`. The registry entry's remote URL is `https://tools.somosvelora.com/api/mcp/public`, Velora's free public demo endpoint: it serves `validate_cuit` plus read-only tools over a fictional demo dataset, not the 9 tools listed above (of those, only `validate_cuit` is available there). For the 9 tools, connect to `https://somosvelora.com/api/mcp/public`.
 
 ```json
 {
   "name": "io.github.crossi-dev/latam-tools",
   "title": "Velora LATAM Tools",
-  "endpoint": "https://somosvelora.com/api/mcp/public",
-  "transport": "streamable-http"
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://tools.somosvelora.com/api/mcp/public"
+    }
+  ]
 }
 ```
 
@@ -138,7 +142,7 @@ This server is listed in the [official MCP Registry](https://registry.modelconte
 
 ## About
 
-Built by [Velora](https://somosvelora.com) — an AI-native commerce platform for Argentine businesses.
+Part of [Velora](https://somosvelora.com) — an AI-native commerce platform designed for Argentine businesses, built as a portfolio project with no customers yet.
 
 The public MCP endpoint is a subset of the Velora tool layer, exposing only pure, stateless tools that are safe for unrestricted use. No business data is read or written.
 
